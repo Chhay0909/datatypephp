@@ -1,0 +1,308 @@
+/* --- 1. THEME VARIABLES --- */
+:root {
+    --primary: #0a4cff;
+    --glass: rgba(255, 255, 255, 0.75);
+    --border: rgba(255, 255, 255, 0.4);
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --text: #1d1d1f;
+    --text-sub: #1d1d1f;
+    --bg-url: url('https://bbu-webiste-space.sgp1.cdn.digitaloceanspaces.com/campus/bmc/logo/20250315063828_92cfb66428282d4a5575da3efa57cd3e69b140e478e53d3ef20b768851c0412c.jpg');
+}
+
+[data-theme="dark"] {
+    --glass: rgba(20, 20, 20, 0.85);
+    --border: rgba(255, 255, 255, 0.1);
+    --glass-bg: rgba(0, 0, 0, 0.75);
+    --glass-border: rgba(0, 0, 0, 0.4);
+    --text: #ffffff;
+    --text-sub: #f5f5f7;
+}
+
+/* --- 2. RESET & BASE --- */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; transition: 0.3s; }
+
+body { background: #000; color: var(--text); overflow-x: hidden; }
+
+/* --- BACKGROUND --- */
+.bg-wrapper { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; }
+.bg-image {
+    position: absolute;
+    width: 110%; height: 110%;
+    top: -5%; left: -5%;
+    background-image: var(--bg-url);
+    background-size: cover;
+    background-position: center;
+    filter: blur(10px) brightness(0.7);
+}
+[data-theme="dark"] .bg-image { opacity: 0.5; }
+
+/* --- 4. HEADER & MIDDLE NAV --- */
+.main-nav {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    height: 90px;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0; z-index: 1000;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.header-container {
+    width: 100%; max-width: 1400px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.brand-box { display: flex; align-items: center; gap: 20px; }
+.brand-box img { height: 70px; border-radius: 8px; }
+.brand-title { display: flex; flex-direction: column; justify-content: center;}
+.en-header { font-family: 'Arial Black'; color: var(--primary); font-size: 1rem; text-transform: uppercase; white-space: nowrap;}
+.kh-header { font-family: 'Khmer OS Muol Light', serif; font-size: 1rem; color: var(--primary); white-space: nowrap;}
+
+.center-menu ul { list-style: none; display: flex; justify-content: center; gap: 35px; }
+.center-menu a {
+    text-decoration: none; color: var(--text-sub); font-weight: 700; font-size: 0.95rem;
+    padding: 8px 0; position: relative;
+}
+
+.center-menu a:hover, .center-menu a.active { color: var(--primary); }
+.center-menu a::after {
+    content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 3px;
+    background: var(--primary); transition: 0.3s; transform: translateX(-50%); border-radius: 4px;
+}
+.center-menu a:hover::after, .center-menu a.active::after { width: 100%; }
+
+/* --- 5. COOL DROPDOWN --- */
+.nav-dropdown { position: relative; }
+.cool-dropdown {
+    position: absolute; top: 150%; left: 50%; transform: translateX(-50%) translateY(15px);
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    min-width: 240px; border-radius: 18px; padding: 12px;
+    opacity: 0; visibility: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.cool-dropdown.active{
+    position: absolute; top: 150%; left: 50%; transform: translateX(-50%) translateY(15px);
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    min-width: 240px; border-radius: 18px; padding: 12px;
+    opacity: 0; visibility: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.nav-dropdown:hover .cool-dropdown { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.cool-dropdown a { display: block; padding: 12px 18px; border-radius: 12px; font-size: 0.85rem; }
+.cool-dropdown a:hover { background: var(--primary); color: white !important; transform: scale(1.05); }
+
+/* --- Notification System Styling --- */
+.nav-right { display: flex; align-items: center; gap: 20px; justify-content: flex-end; }
+.noti-container { position: relative; cursor: pointer; }
+.noti-icon-wrapper {
+    width: 45px; height: 45px; border-radius: 50%; background: rgba(10, 76, 255, 0.05);
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--text); transition: 0.3s;
+}
+.noti-icon-wrapper:hover { background: rgba(10, 76, 255, 0.15); color: #0a4cff; }
+.noti-dot {
+    position: absolute; top: 10px; right: 10px; width: 10px; height: 10px;
+    background: #ff3b30; border: 2px solid white; border-radius: 50%; display: none;
+}
+.noti-dot.active { display: block; animation: pulseNoti 1.5s infinite; }
+
+@keyframes pulseNoti {
+    0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 59, 48, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
+}
+
+.noti-dropdown {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 280px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    display: none;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.noti-dropdown.show {
+    display: block;
+    animation: slideIn 0.3s ease;
+}
+
+.noti-header {
+    padding: 15px;
+    font-weight: 800;
+    border-bottom: 1px solid var(--glass-border);
+    font-size: 0.9rem;
+}
+
+.noti-item {
+    padding: 15px;
+    border-bottom: 1px solid var(--glass-border);
+    font-size: 0.85rem;
+    display: flex;
+    gap: 10px;
+}
+
+.noti-item:hover { background: rgba(10, 76, 255, 0.05); }
+
+.noti-item i { color: #0a4cff; margin-top: 3px; }
+
+.empty-msg { padding: 20px; text-align: center; color: var(--text-muted); font-size: 0.8rem; }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.noti-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.clear-all-btn {
+    background: transparent;
+    border: none;
+    color: var(--bbu-blue-primary);
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.noti-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    padding-right: 30px;
+}
+
+.delete-noti {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.delete-noti:hover { color: var(--bbu-red); }
+
+.noti-text p { margin: 0; font-weight: 600; }
+.noti-text small { color: var(--text-muted); font-size: 0.7rem; }
+.circle-btn {
+    width: 45px; height: 45px; border-radius: 50%; border: 1px solid var(--glass-border);
+    background: var(--glass-bg); color: var(--primary); cursor: pointer;
+}
+.circle-btn:hover { background: var(--primary); color: white; transform: rotate(15deg); }
+
+/* --- 6. MOBILE RESPONSIVENESS --- */
+
+/* Burger Menu Icon (Hidden on Desktop) */
+.mobile-toggle {
+    display: none; /* Hidden on Desktop */
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 2000;
+}
+.mobile-toggle span { width: 25px; height: 3px; background: var(--primary); border-radius: 3px; }
+
+@media (max-width: 1024px) { 
+    .header-container {
+        display: flex; /* Switch from Grid to Flex for spacing */
+        justify-content: space-between;
+    }
+    
+    .mobile-toggle { display: flex; }
+
+    /* Transform menu into a full-screen glass overlay */
+    .center-menu {
+        position: fixed; top: 0; right: -100%; width: 50%; height: 100vh;
+        background: var(--glass-bg); backdrop-filter: blur(40px);
+        padding-top: 100px; transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1050; border-left: 1px solid var(--glass-border);
+    }
+
+    .center-menu.active { right: 0; }
+
+    /* Ensure the list is a vertical column on mobile */
+    .center-menu ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* This is the "magic" for centering */
+        justify-content: center;
+        width: 100%;
+        gap: 25px; /* Space between Home, Contact, About, Exercises */
+    }
+
+    .center-menu a { font-size: 1.2rem; }
+
+    /* Dropdown adjustment for mobile */
+    .cool-dropdown {
+        position: static; transform: none; 
+        opacity: 1; visibility: visible; 
+        background: transparent; border: #0a4cff; box-shadow: #000;
+        max-height: 0; overflow: hidden; transition: 0.4s;
+        width: 100%; text-align: center;
+    }
+        /* Make the Exercises link look like the others */
+    .nav-dropdown {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .nav-dropdown > a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px; /* Space for the arrow */
+        width: fit-content;
+    }
+
+    /* Fix the dropdown box so it doesn't push things to the left */
+    .cool-dropdown {
+        position: relative; /* Changed from absolute/static */
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto;
+        text-align: center;
+        padding: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        opacity: 0;
+    }
+
+    /* Show it on hover or click */
+    .nav-dropdown:hover .cool-dropdown {
+        max-height: 500px;
+        opacity: 1;
+        margin-top: 15px;
+    }
+}    
+@media (max-width: 500px) {
+    .main-nav { height: 100px; }
+    .brand-box img { height: 50px; }
+    .kh-header { font-size: 0.8rem; }
+    .en-header { font-size: 0.8rem; }
+    
+    .nav-right { gap: 10px; }
+    .noti-icon-wrapper, .circle-btn { width: 40px; height: 40px; }
+}
+
+@media (max-width: 300px) {
+    .kh-header { display: none; } /* Hide Khmer text on very small screens for space */
+    .brand-box { gap: 10px; }
+}

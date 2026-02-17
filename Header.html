@@ -1,0 +1,123 @@
+<?php $cp = basename($_SERVER['PHP_SELF']); ?>
+<link rel="stylesheet" href="Header.css">
+<header class="main-nav">
+    <div class="header-container">
+        <div class="brand-box">
+            <img src="bbulogo.jpg" alt="Logo">
+            <div class="brand-titles">
+                <h1 class="en-header">Build Bright University</h1>
+                <h2 class="kh-header">សាកលវិទ្យាល័យបៀលប្រាយ</h2>
+            </div>
+        </div>
+
+        <nav class="center-menu" id="navMenu">
+            <ul>
+                <li><a href="index.php" class="<?= $cp=='index.php'?'active':'' ?>">Home</a></li>
+                <li><a href="Contact Us.php" class="<?= $cp=='Contact Us.php'?'active':'' ?>">Contact</a></li>
+                <li><a href="About Us.php" class="<?= $cp=='About Us.php'?'active':'' ?>">About</a></li>
+                <li class="nav-dropdown">
+                    <a href="#">Exercises <i class="fas fa-chevron-down" style="font-size:0.7rem"></i></a>
+                    <div class="cool-dropdown">
+                        <a href="index.php" class="<?= $cp=='index.php'?'active':'' ?>">1. Variables</a>
+                        <a href="Data Types.php" class="<?= $cp=='Data Types.php'?'active':'' ?>">2. Data Types</a>
+                        <a href="#" class="<?= $cp=='None.php'?'active':'' ?>">3. None</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
+        <?php 
+        if (session_status() === PHP_SESSION_NONE) { session_start(); }
+
+        // 1. Check if a reply exists in the session
+        $hasReply = isset($_SESSION['has_notification']) && $_SESSION['has_notification'] === true;
+
+        // 2. Get the data (providing defaults if empty)
+        $replyText = isset($_SESSION['admin_reply_text']) ? $_SESSION['admin_reply_text'] : "No new messages";
+        $replyTime = isset($_SESSION['reply_time']) ? $_SESSION['reply_time'] : "";
+        ?>
+
+        <div class="nav-right">      
+            <button id="theme-toggle" class="circle-btn"><i class="fas fa-moon"></i></button>
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Function to clear one notification
+    function clearOne(event, id) {
+        event.stopPropagation(); // Prevents closing the whole box
+        const item = document.getElementById(id);
+        item.style.opacity = '0';
+        setTimeout(() => {
+            item.remove();
+            checkEmpty();
+        }, 300);
+    }
+
+    // Function to clear everything
+    function clearAllNoti() {
+        const content = document.getElementById('notiContent');
+        content.innerHTML = '<p class="empty-msg">No new messages</p>';
+        document.getElementById('notiDot').classList.remove('active');
+        // Here you would typically use fetch() to update the database/session
+    }
+
+    function checkEmpty() {
+    const content = document.getElementById('notiContent');
+    if (content.children.length === 0) {
+        content.innerHTML = '<p class="empty-msg">No new messages</p>';
+        document.getElementById('notiDot').classList.remove('active');
+    }
+}
+    document.addEventListener('DOMContentLoaded', () => {
+        const notiTrigger = document.getElementById('notiTrigger');
+        const notiBox = document.getElementById('notiBox');
+        const notiDot = document.getElementById('notiDot');
+        
+        // Toggle Elements
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        // 1. Notification Toggle
+        if (notiTrigger) {
+            notiTrigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                notiBox.classList.toggle('show');
+                if(notiDot) notiDot.classList.remove('active');
+            });
+        }
+
+        // 2. Mobile Menu Toggle (The "Burger" logic)
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                navMenu.classList.toggle('active');
+                mobileToggle.classList.toggle('open'); // For the X animation
+            });
+        }
+
+        // 3. Theme Toggle logic
+        const themeBtn = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        if(themeBtn) {
+            themeBtn.onclick = () => {
+                const isDark = html.getAttribute('data-theme') === 'dark';
+                html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+                themeBtn.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+            };
+        }
+
+        // 4. Global Click to close everything
+        window.addEventListener('click', () => {
+            if (notiBox) notiBox.classList.remove('show');
+            if (navMenu) navMenu.classList.remove('active');
+            if (mobileToggle) mobileToggle.classList.remove('open');
+        });
+    });
+    </script>
+</header>

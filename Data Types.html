@@ -1,0 +1,282 @@
+<?php
+// 1. GLOBAL APP CONFIGURATION
+$app_config = [
+    'univ_name'    => "Build Bright University",
+    'course'       => "Web Engineering Masterclass",
+    'module_code'  => "PHP-M02",
+    'module_name'  => "PHP Data Types",
+    'instructor'   => "Dr. Chhay",
+    'student'      => "BBU Student",
+    'version'      => "2.4.0-Enterprise"
+];
+
+// 2. CORE DATA INITIALIZATION (Simulating Database Objects)
+$str_val = "Build Bright University"; 
+$int_val = 2026; 
+$float_val = 4.00; 
+$bool_val = true; 
+$arr_val = ["System Analysis", "Web Dev", "Database", "Networking"]; 
+$obj_val = (object) ["univ" => "BBU", "dept" => "IT", "dean" => "Dr. Chhay"];
+$null_val = null;
+$resource_val = fopen("php://memory", "r");
+
+// 3. ENHANCED DATASET (The 8 PHP Data Types)
+$lessons = [
+    [
+        "id" => "01", "type" => "String", "kh" => "អត្ថបទ (String)", "icon" => "fa-quote-left", "cat" => "Scalar",
+        "en_def" => "A string is a sequence of characters, often surrounded by quotes.",
+        "kh_def" => "គឺជាបណ្តុំនៃតួអក្សរ និមិត្តសញ្ញា ឬអត្ថបទផ្សេងៗដែលស្ថិតក្នុងសញ្ញាសម្រង់ (Quotes)។",
+        "syntax" => "<?php\n  \$school = \"$str_val\";\n  echo \"Welcome to \" . \$school;\n?>",
+        "en_logic" => "Strings are concatenated using the dot (.) operator.",
+        "kh_logic" => "អត្ថបទ (Strings) ត្រូវបានតភ្ជាប់គ្នាដោយប្រើសញ្ញាចុច (.)។",
+        "result" => "Welcome to " . $str_val,
+        "difficulty" => "Beginner", "usage" => "High"
+    ],
+    [
+        "id" => "02", "type" => "Integer", "kh" => "ចំនួនគត់ (Integer)", "icon" => "fa-hashtag", "cat" => "Scalar",
+        "en_def" => "Whole numbers without decimals. They can be positive or negative.",
+        "kh_def" => "គឺជាចំនួនគត់ដែលគ្មានក្បៀស អាចជាលេខវិជ្ជមាន ឬអវិជ្ជមាន។",
+        "syntax" => "<?php\n  \$year = $int_val;\n  var_dump(\$year);\n?>",
+        "en_logic" => "Integers must not have a decimal point.",
+        "kh_logic" => "ចំនួនគត់ដាច់ខាតមិនត្រូវមានចំណុចទសភាគ (ក្បៀស) ឡើយ។",
+        "result" => "int($int_val)",
+        "difficulty" => "Beginner", "usage" => "Critical"
+    ],
+    [
+        "id" => "03", "type" => "Float", "kh" => "ចំនួនទសភាគ (Float)", "icon" => "fa-percentage", "cat" => "Scalar",
+        "en_def" => "Numbers with a decimal point or in exponential form (Double).",
+        "kh_def" => "គឺជាប្រភេទលេខដែលមានក្បៀស ឬចំនួនដែលមានចំណុចទសភាគ។",
+        "syntax" => "<?php\n  \$gpa = $float_val;\n  echo \"Your GPA: \" . \$gpa;\n?>",
+        "en_logic" => "Also known as 'double' in standard C-based languages.",
+        "kh_logic" => "ត្រូវបានគេស្គាល់ផងដែរថាជា 'Double' ប្រើសម្រាប់តម្លៃមធ្យមភាគ។",
+        "result" => "Your GPA: 4.00",
+        "difficulty" => "Intermediate", "usage" => "Medium"
+    ],
+    [
+        "id" => "04", "type" => "Boolean", "kh" => "ប៊ូលីន (Boolean)", "icon" => "fa-toggle-on", "cat" => "Scalar",
+        "en_def" => "Represents two possible states: TRUE or FALSE.",
+        "kh_def" => "តំណាងអោយតម្លៃពីរដែលផ្ទុយគ្នាគឺ ត្រឹមត្រូវ (True) ឬមិនត្រឹមត្រូវ (False)។",
+        "syntax" => "<?php\n  \$is_graduated = true;\n  if(\$is_graduated) echo \"Congrats!\";\n?>",
+        "en_logic" => "Booleans are used for conditional logic and flow control.",
+        "kh_logic" => "ប៊ូលីនប្រើសម្រាប់ត្រួតពិនិត្យលក្ខខណ្ឌដើម្បីសម្រេចចិត្តក្នុងកូដ។",
+        "result" => "Congrats!",
+        "difficulty" => "Beginner", "usage" => "Maximum"
+    ],
+    [
+        "id" => "05", "type" => "Array", "kh" => "អារ៉េ (Array)", "icon" => "fa-layer-group", "cat" => "Compound",
+        "en_def" => "A collection that stores multiple values in one single variable name.",
+        "kh_def" => "គឺជាអថេរពិសេសដែលអាចផ្ទុកតម្លៃច្រើនក្នុងពេលតែមួយ។",
+        "syntax" => "<?php\n  \$courses = [\"IT\", \"Law\"];\n  print_r(\$courses);\n?>",
+        "en_logic" => "Can be indexed numerically or associatively with string keys.",
+        "kh_logic" => "អារ៉េអាចផ្ទុកទិន្នន័យដោយប្រើលំដាប់លេខ ឬប្រើពាក្យគន្លឹះ (Key)។",
+        "result" => "Array ( [0] => IT [1] => Law )",
+        "difficulty" => "Intermediate", "usage" => "Critical"
+    ],
+    [
+        "id" => "06", "type" => "Object", "kh" => "អុបជិក (Object)", "icon" => "fa-cube", "cat" => "Compound",
+        "en_def" => "Data structures representing class instances, containing data and logic.",
+        "kh_def" => "គឺជាទិន្នន័យដែលបានមកពីការបង្កើតគំរូនៃ Class (OOP)។",
+        "syntax" => "<?php\n  \$student = (object)[\"name\"=>\"Chhay\"];\n  echo \$student->name;\n?>",
+        "en_logic" => "Properties are accessed using the arrow (->) operator.",
+        "kh_logic" => "ទិន្នន័យក្នុងអុបជិកត្រូវបានហៅប្រើតាមរយៈសញ្ញាព្រួញ (->)។",
+        "result" => "Chhay",
+        "difficulty" => "Advanced", "usage" => "High"
+    ],
+    [
+        "id" => "07", "type" => "NULL", "kh" => "តម្លៃទទេ (NULL)", "icon" => "fa-ban", "cat" => "Special",
+        "en_def" => "NULL indicates that a variable has no value assigned to it.",
+        "kh_def" => "គឺជាប្រភេទអថេរពិសេសដែលមានតម្លៃតែមួយគត់គឺ ទទេ (NULL)។",
+        "syntax" => "<?php\n  \$data = NULL;\n  var_dump(\$data);\n?>",
+        "en_logic" => "Explicitly resets a variable or represents an empty database field.",
+        "kh_logic" => "ប្រើសម្រាប់សម្អាតតម្លៃអថេរ ឬតំណាងអោយការមិនទាន់មានតម្លៃ។",
+        "result" => "NULL",
+        "difficulty" => "Beginner", "usage" => "Common"
+    ],
+    [
+        "id" => "08", "type" => "Resource", "kh" => "ធនធាន (Resource)", "icon" => "fa-link", "cat" => "Special",
+        "en_def" => "A variable holding a reference to an external external resource.",
+        "kh_def" => "គឺជាអថេរពិសេសដែលផ្ទុកការភ្ជាប់ទៅកាន់ប្រភពខាងក្រៅ។",
+        "syntax" => "<?php\n  \$handle = fopen(\"file.txt\", \"r\");\n  echo gettype(\$handle);\n?>",
+        "en_logic" => "Resources are used for database streams or file pointers.",
+        "kh_logic" => "ភាគច្រើនប្រើសម្រាប់ការភ្ជាប់ Database ឬការបើកឯកសារផ្សេងៗ។",
+        "result" => "resource",
+        "difficulty" => "Advanced", "usage" => "System"
+    ]
+];
+
+// 4. LOGIC ENGINE: SYNTAX HIGHLIGHTER
+function bbu_render_code($code) {
+    $code = htmlspecialchars($code);
+    $patterns = [
+        '/(\$[a-zA-Z_0-9]+)/' => '<span class="v">$1</span>',
+        '/(&quot;.*?&quot;)/' => '<span class="s">$1</span>',
+        '/(echo|var_dump|print_r|if|else|gettype|fopen)/' => '<span class="f">$1</span>',
+        '/([0-9]+)/' => '<span class="n">$1</span>',
+        '/(&lt;\?php|\?&gt;)/' => '<span class="t">$1</span>'
+    ];
+    return preg_replace(array_keys($patterns), array_values($patterns), $code);
+}
+
+// 5. HELPER: CATEGORY STATUS CSS MAPPING
+function get_cat_class($cat) {
+    return strtolower($cat);
+}
+?>
+<?php include 'Header.php'; ?>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About BBU | Excellence in Education</title>
+    <link rel="stylesheet" href="datatype.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside class="side-nav-links">
+        <?php foreach ($lessons as $nav): ?>
+            <a href="#type-<?php echo $nav['id']; ?>" class="side-link">
+                <i class="fas <?php echo $nav['icon']; ?>"></i>
+                <span><?php echo $nav['type']; ?></span>
+            </a>
+        <?php endforeach; ?>
+    </aside>
+    <section class="page-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1><?php echo $app_config['module_name']; ?></h1>
+                <p class="kh-os">ស្វែងយល់កាន់តែច្បាស់អំពីប្រភេទអថេរ និងទិន្នន័យសំខាន់ៗទាំង ៨ នៅក្នុងភាសា PHP សម្រាប់ឆ្នាំសិក្សា ២០២៦</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="content-body">
+        <div class="container">
+            <div class="type-explorer" id="explorer-grid">
+                <?php foreach ($lessons as $item): ?>
+                <article class="type-card" id="type-<?php echo $item['id']; ?>" data-search-name="<?php echo strtolower($item['type']); ?>">
+                    <div class="card-status <?php echo get_cat_class($item['cat']); ?>"></div>
+                    
+                    <div class="card-body">
+                        <header class="card-header">
+                            <div class="type-icon"><i class="fas <?php echo $item['icon']; ?>"></i></div>
+                            <div class="type-heading">
+                                <span class="category"><?php echo $item['cat']; ?> Type • Difficulty: <?php echo $item['difficulty']; ?></span>
+                                <h2><?php echo $item['type']; ?></h2>
+                                <span class="kh-name kh-os"><?php echo $item['kh']; ?></span>
+                            </div>
+                        </header>
+
+                        <div class="info-grid">
+                            <div class="def-column">
+                                <div class="def-item">
+                                    <strong>Documentation:</strong>
+                                    <p><?php echo $item['en_def']; ?></p>
+                                </div>
+                                <div class="def-item kh-os">
+                                    <strong style="font-family: 'Ang DaunTep';">និយមន័យបច្ចេកទេស:</strong>
+                                    <p style="font-family: 'Ang DaunTep';"><?php echo $item['kh_def']; ?></p>
+                                </div>
+                            </div>
+
+                            <div class="code-column">
+                                <div class="code-window">
+                                    <div class="window-top">
+                                        <span><?php echo strtolower($item['type']); ?>_example.php</span>
+                                        <i class="fas fa-circle" style="color:#ff5f56; font-size: 8px;"></i>
+                                    </div>
+                                    <pre><code><?php echo bbu_render_code($item['syntax']); ?></code></pre>
+                                </div>
+                                <div class="output-window">
+                                    <div class="window-top"><span>System Output (Standard)</span></div>
+                                    <div class="output-display"><?php echo $item['result']; ?></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <footer class="logic-summary">
+                            <div class="logic-box">
+                                <span class="label" style="color: #0a4cff;">Backend Development Logic:</span>
+                                <p><?php echo $item['en_logic']; ?></p>
+                            </div>
+                            <div class="logic-box kh-os">
+                                <span class="label" style="font-family: 'Ang DaunTep'; font-size: 0.8rem; color: #0a4cff;">តក្កវិជ្ជាសម្រាប់ការសរសេរកូដ:</span>
+                                <p style="font-family: 'Ang DaunTep';"><?php echo $item['kh_logic']; ?></p>
+                            </div>
+                        </footer>
+                    </div>
+                </article>
+                <?php endforeach; ?>
+
+            </div>
+        </div>
+    </main>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-logo">
+            <img src="bbulogo.jpg" alt="BBU Logo">
+            <span>Build Bright University</span>
+        </div>
+        
+        <div class="footer-links">
+            <a href="index.php">Home</a>
+            <a href="About Us.php">About</a>
+            <a href="Contact Us.php">Contact</a>
+        </div>
+
+        <div class="footer-socials">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+
+        <p class="footer-text">© 2026 Build Bright University | @Chhay</p>
+    </div>
+</footer>
+
+    <script>
+        // CORE THEME LOGIC
+        const themeBtn = document.getElementById('theme-toggler');
+        const root = document.documentElement;
+
+        const applyTheme = (theme) => {
+            root.setAttribute('data-theme', theme);
+            themeBtn.innerHTML = theme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            localStorage.setItem('bbu_theme_pref', theme);
+        };
+
+        themeBtn.addEventListener('click', () => {
+            const current = root.getAttribute('data-theme');
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        const savedTheme = localStorage.getItem('bbu_theme_pref') || 'light';
+        applyTheme(savedTheme);
+
+        // NEW: LIVE SEARCH FILTER LOGIC
+        const searchInput = document.getElementById('type-search');
+        const cards = document.querySelectorAll('.type-card');
+
+        searchInput.addEventListener('input', function() {
+            const filter = this.value.toLowerCase();
+            cards.forEach(card => {
+                const typeName = card.getAttribute('data-search-name');
+                if (typeName.includes(filter)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+        // NEW: SMOOTH SCROLLING FOR SIDE NAV
+        document.querySelectorAll('.side-link').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+    </script>
+</body>
+</html>
